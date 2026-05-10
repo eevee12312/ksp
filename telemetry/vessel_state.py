@@ -21,9 +21,9 @@ class ThermalData:
 
 @dataclass
 class WeaponData:
-    weapon_count: int
-    missile_count: int
-    armed: bool
+    weapon_count: int 
+    missile_count: int 
+    armed: bool 
     weapons_list: list
 
 
@@ -68,7 +68,14 @@ class VesselState:
     thermal: ThermalData = None
 
     # Weapons
-    weapons: WeaponData = None
+    weapons: WeaponData = field(
+        default_factory=lambda: WeaponData(
+            weapon_count=0,
+            missile_count=0,
+            armed=False,
+            weapons_list=[]
+        )
+    )
 
     # Radar
     radar_contacts: List[RadarContact] = field(default_factory=list)

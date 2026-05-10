@@ -9,7 +9,7 @@ class WeaponWidget(QWidget):
 
         super().__init__()
 
-        self.state = state.weapons
+        self.state = state
         
 
     def paintEvent(self, event):
@@ -17,25 +17,26 @@ class WeaponWidget(QWidget):
         painter = QPainter(self)
 
         painter.setPen(Qt.GlobalColor.green)
+        if self.state.weapons:
 
-        painter.drawText(
-            20,
-            40,
-            f"Weapon Count: {self.state.weapon_count}"
-        )
-
-        painter.drawText(
-            20,
-            70,
-            f"Missile Count: {self.state.missile_count}"
-        )
-
-        painter.drawText(
-            20,
-            70,
-            f"Armed: {self.state.armed}"
-        )
-        for weapon,i in enumerate(self.state.weapons_list,1):
             painter.drawText(
-                20,100,f"Weapon {i}#: {weapon}"
+                20,
+                40,
+                f"Weapon Count: {self.state.weapons.missile_count}"
             )
+
+            painter.drawText(
+                20,
+                70,
+                f"Missile Count: {self.state.weapons.missile_count}"
+            )
+
+            painter.drawText(
+                20,
+                80,
+                f"Armed: {self.state.weapons.armed}"
+            )
+            for weapon in self.state.weapons.weapons_list:
+                painter.drawText(
+                    20,100,f"Weapon: {weapon}"
+                )

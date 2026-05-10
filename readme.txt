@@ -1,1 +1,1 @@
-todo: fix weapon_widget and improve hud_widget
+todo: fix weapon_widget and the weaponData class

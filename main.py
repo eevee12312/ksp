@@ -15,9 +15,6 @@ from telemetry.weapon import WeaponCollector
 from ui.dashboard import Dashboard
 
 
-# -------------------------------------------------
-# BACKEND UPDATE LOOP
-# -------------------------------------------------
 
 class BackendLoop:
 
@@ -47,24 +44,15 @@ class BackendLoop:
             self.radar.update()
             self.thermal.update()
             self.weapons.update()
-            
 
-            # -----------------------------
-            # backend tick rate (20 Hz)
-            # -----------------------------
+
+
 
             time.sleep(0.05)
 
 
-# -------------------------------------------------
-# MAIN
-# -------------------------------------------------
-
 def main():
 
-    # -----------------------------
-    # CONNECT TO KSP (kRPC)
-    # -----------------------------
 
     client = KRPCClient()
     client.connect()
@@ -72,16 +60,11 @@ def main():
     conn = client.get_connection()
     vessel = client.get_vessel()
 
-    # -----------------------------
-    # SHARED STATE OBJECT
-    # -----------------------------
+
 
     state = VesselState()
-    print(dir(state))
 
-    # -----------------------------
-    # START BACKEND THREAD
-    # -----------------------------
+
 
     backend = BackendLoop(state, vessel, conn)
 
@@ -92,27 +75,19 @@ def main():
 
     backend_thread.start()
 
-    # -----------------------------
-    # START UI
-    # -----------------------------
+
 
     app = QApplication(sys.argv)
-
     dashboard = Dashboard(state)
     dashboard.setWindowTitle("ASTRA-COM")
     dashboard.resize(1400, 800)
     dashboard.show()
 
-    # -----------------------------
-    # UI LOOP
-    # -----------------------------
+
 
     sys.exit(app.exec())
 
 
-# -------------------------------------------------
-# ENTRY POINT
-# -------------------------------------------------
 
 if __name__ == "__main__":
     main()

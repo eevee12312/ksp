@@ -15,7 +15,7 @@ class FlightCollector:
         self.state.radar_altitude = flight.surface_altitude
 
         # Speed
-        self.state.speed = flight.speed
+        self.state.speed = flight.true_air_speed
         self.state.vertical_speed = flight.vertical_speed
         self.state.horizontal_speed = flight.horizontal_speed
 

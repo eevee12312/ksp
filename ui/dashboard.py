@@ -5,7 +5,7 @@ from PyQt6.QtWidgets import (
 
 from ui.hud_widget import HUDWidget
 from ui.radar_widget import RadarWidget
-#from ui.weapon_widget import WeaponWidget
+from ui.weapon_widget import WeaponWidget
 
 class Dashboard(QWidget):
 
@@ -14,15 +14,14 @@ class Dashboard(QWidget):
         super().__init__()
 
         self.state = state
-
         layout = QHBoxLayout()
 
         self.hud = HUDWidget(state)
         self.radar = RadarWidget(state)
-        #self.weapon=WeaponWidget(state)
+        self.weapon = WeaponWidget(state)
 
         layout.addWidget(self.hud)
         layout.addWidget(self.radar)
-        #layout.addWidget(self.weapon)
+        layout.addWidget(self.weapon)
 
         self.setLayout(layout)
