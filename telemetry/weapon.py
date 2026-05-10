@@ -18,14 +18,14 @@ class WeaponCollector:
 
             name = part.title.lower()
 
-            if "missile" in name:
+            if "missile" in name and "rail" not in name:
                 missile_count += 1
 
             if (
                 "gun" in name or
                 "cannon" in name or
                 "missile" in name or
-                "bomb" in name
+                "bomb" in name and "rail" not in name
             ):
                 weapon_count += 1
                 weapons_list.append(name)

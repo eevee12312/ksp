@@ -13,6 +13,7 @@ class FlightCollector:
         # Altitude
         self.state.altitude = flight.mean_altitude
         self.state.radar_altitude = flight.surface_altitude
+        self.state.heading = flight.heading
 
         # Speed
         self.state.speed = flight.true_air_speed
@@ -27,6 +28,7 @@ class FlightCollector:
         # Aerodynamics
         self.state.mach = flight.mach
         self.state.g_force = flight.g_force
+
 
         # Coordinates
         self.state.latitude = flight.latitude

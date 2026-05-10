@@ -17,7 +17,7 @@ class ThermalData:
     max_skin_temp: float
     max_skin_temp_percent: float
     hottest_part: str
-
+    engine_temp_avg: float
 
 @dataclass
 class WeaponData:
@@ -33,6 +33,7 @@ class VesselState:
     # Flight
     altitude: float = 0.0
     radar_altitude: float = 0.0
+    heading: float = 0.0
 
     speed: float = 0.0
     vertical_speed: float = 0.0
@@ -40,6 +41,7 @@ class VesselState:
 
     mach: float = 0.0
     g_force: float = 0.0
+
 
     pitch: float = 0.0
     yaw: float = 0.0
@@ -65,7 +67,12 @@ class VesselState:
     mass: float = 0.0
 
     # Thermal
-    thermal: ThermalData = None
+    thermal: ThermalData = field(default_factory=lambda: ThermalData(
+        max_skin_temp=0.0,
+        max_skin_temp_percent=0.0,
+        hottest_part="",
+        engine_temp_avg=0.0
+    ))
 
     # Weapons
     weapons: WeaponData = field(

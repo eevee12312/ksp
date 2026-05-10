@@ -54,8 +54,15 @@ class HUDWidget(QWidget):
 
             f"ROLL     : {self.state.roll:.1f}",
 
-            f"G FORCE  : {self.state.g_force:.2f}"
+            f"G FORCE  : {self.state.g_force:.2f}",
 
+            f"HEADING  : {self.state.heading:.1f}°",
+
+            "===============================",
+
+            f"Skin Temp : {self.state.thermal.max_skin_temp:.1f} K ({self.state.thermal.max_skin_temp_percent:.1%})",
+            f"Hottest Part: {self.state.thermal.hottest_part}",
+            f"Engine Temp Avg: {self.state.thermal.engine_temp_avg:.1%}"
         ]
 
         for line in lines:
